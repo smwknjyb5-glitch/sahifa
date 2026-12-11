@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحيفة التسلية اليومية</title>
+<style>
+:root{--ink:#1d2b2e;--teal:#0f5f66;--gold:#e0a526;--paper:#fffdf7;--line:#9fb4b6}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe7e6;color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px;background:var(--ink);color:#fff;font-size:14px}
+.bar input,.bar button,.ed button{font:inherit;padding:6px 10px;border-radius:6px;border:0}
+.bar button,.ed button{background:var(--gold);color:var(--ink);font-weight:700;cursor:pointer}
+.bar label{display:flex;gap:6px;align-items:center}
+.ed{width:194mm;max-width:100%;margin:12px auto;background:#fff;padding:10px 12px;border:2px solid var(--teal);border-radius:10px;font-size:14px}
+.ed .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.ed label{display:block;font-weight:700;margin-bottom:4px}
+.ed #edimg .mk{cursor:crosshair}
+.ed .mk i{cursor:pointer}
+.ed .btns{display:flex;gap:8px;flex-wrap:wrap}
+.ed .btns .gray{background:#d5dddc}
+.sheet{width:194mm;max-width:100%;margin:12px auto;background:var(--paper);padding:7mm;border:1px solid #c9d3d2}
+.mast{text-align:center;border-bottom:4px double var(--ink);padding-bottom:6px}
+.mast h1{margin:0;font-family:"Amiri","Traditional Arabic","Noto Naskh Arabic",serif;font-size:44px;color:var(--teal);line-height:1.2}
+.mast .meta{display:flex;justify-content:space-between;font-size:13px;margin-top:4px;border-top:1px solid var(--ink);padding-top:3px}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.note{border:2px solid var(--teal);border-radius:10px;padding:6px 10px;font-size:14px}
+.note b{color:var(--teal)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border:1.5px solid var(--ink);border-radius:8px;padding:6px 8px;margin-bottom:8px;break-inside:avoid}
+.box h2{margin:-6px -8px 6px;padding:3px 10px;background:var(--teal);color:#fff;font-size:15px;border-radius:6px 6px 0 0}
+.box.alt h2{background:var(--gold);color:var(--ink)}
+.q{font-size:14px;margin:4px 0}
+.line{display:inline-block;min-width:60px;border-bottom:1px dotted var(--ink)}
+.scr{display:flex;align-items:center;gap:3px;margin:5px 0;flex-wrap:wrap;font-size:14px}
+.scr i{font-style:normal;display:inline-flex;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:5px;align-items:center;justify-content:center;font-weight:700;background:#fff}
+.scr .blank{flex:1;min-width:70px;border-bottom:1px dotted var(--ink);height:22px}
+.seq{font-size:16px;font-weight:700;letter-spacing:1px;direction:ltr;text-align:center;margin:5px 0;white-space:nowrap}
+.seq span{display:inline-block;min-width:38px;border-bottom:2px solid var(--gold);margin:0 3px}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);direction:rtl;border:1.5px solid var(--ink);margin:4px auto;max-width:230px}
+.grid div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;border:.5px solid var(--line)}
+.words{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;margin-top:4px}
+.words span{border-bottom:1px solid var(--teal)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+svg{width:100%;height:auto;border:1.5px solid var(--ink);border-radius:6px;background:#fff;display:block}
+small{display:block;text-align:center;font-size:12px;margin-top:2px}
+.mark{fill:none;stroke:#c0392b;stroke-width:2;stroke-dasharray:4 2}
+.mk{position:relative;line-height:0}
+.mk img{width:100%;display:block;border:1.5px solid var(--ink);border-radius:6px}
+.mk i{position:absolute;width:11%;aspect-ratio:1;border:2.5px dashed #c0392b;border-radius:50%;transform:translate(-50%,-50%)}
+.yy{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;align-items:start;font-size:12px}
+.yy div div{margin-bottom:2px}
+.ans{font-size:10.5px;border-top:2px dashed var(--ink);padding-top:4px;margin-top:6px;color:#333}
+.ans.off{display:none}
+.foot{margin-top:6px;border-top:4px double var(--ink);padding-top:4px;text-align:center;font-size:13px;min-height:24px}
+.foot:empty:before{content:"اكتب هنا: اسم البائع • السعر • للتواصل";color:#8a9a9b}
+@page{size:A4;margin:8mm}
+@media print{
+body{background:#fff}
+.bar,.ed{display:none}
+.sheet{width:auto;margin:0;padding:0;border:0}
+.foot:empty:before{content:""}
+}
+@media(max-width:560px){.cols,.top,.yy,.ed .two{grid-template-columns:1fr}.mast h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>تاريخ العدد <input type="date" id="d"></label>
+  <label>اسم الصحيفة <input type="text" id="t" value="صحيفة التسلية"></label>
+  <label><input type="checkbox" id="a"> إظهار حلول هذا العدد (نسخة المعلم)</label>
+  <button id="oe">إدخال صور الاختلافات</button>
+  <button id="p">طباعة</button>
+</div>
+
+<div class="ed" id="ed" hidden>
+  <b>صور الاختلافات لعدد: <span id="edd"></span></b>
+  <div class="two">
+    <div><label>الصورة الأولى (الأصلية)</label><input type="file" accept="image/*" id="f1"><div id="eda" style="margin-top:6px"></div></div>
+    <div><label>الصورة الثانية (المعدّلة)</label><input type="file" accept="image/*" id="f2"><div id="edimg" style="margin-top:6px"></div></div>
+  </div>
+  <p style="margin:4px 0">انقر على الصورة الثانية في مكان كل اختلاف لوضع دائرة، وانقر على الدائرة لحذفها. عدد الاختلافات: <b id="cnt">0</b></p>
+  <div class="btns"><button id="sv">حفظ لهذا العدد</button><button id="del" class="gray">حذف صور هذا العدد</button><button id="cl" class="gray">إغلاق</button></div>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="mast">
+    <h1 id="title">صحيفة التسلية</h1>
+    <div class="meta"><span id="gd"></span><span id="no"></span><span id="hd"></span></div>
+  </div>
+  <div class="top">
+    <div class="note"><b>حكمة اليوم:</b> <span id="wis"></span></div>
+    <div class="note"><b>ابتسامة اليوم:</b> <span id="jok"></span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <div class="box"><h2>حروف مبعثرة</h2><div id="scr"></div></div>
+      <div class="box alt"><h2>ابحث عن الكلمات المخفية</h2><div class="grid" id="grid"></div><div class="words" id="wl"></div></div>
+      <div class="box"><h2>مسألة اليوم</h2><div class="q" id="mq"></div><div class="q">الجواب: <span class="line"></span></div></div>
+    </div>
+    <div>
+      <div class="box alt"><h2>ألغاز</h2><div id="rid"></div></div>
+      <div class="box"><h2>أكمل المتتالية</h2><div id="seq"></div></div>
+      <div class="box"><h2>خاطرة للعقل</h2><div class="q" id="brain"></div><div class="q"><span class="line" style="width:100%"></span></div></div>
+    </div>
+  </div>
+  <div class="box alt"><h2 id="dh">اعثر على الاختلافات بين الصورتين</h2>
+    <div class="pair"><div><div id="p1"></div><small>الصورة الأولى</small></div><div><div id="p2"></div><small>الصورة الثانية</small></div></div>
+  </div>
+  <div class="box"><h2>حلول عدد الأمس <span id="ydate" style="font-weight:400;font-size:12px"></span></h2>
+    <div class="yy"><div id="yans"></div><div><div id="ydiff"></div><small>حل الاختلافات</small></div></div>
+  </div>
+  <div class="ans off" id="ans"></div>
+  <div class="foot" contenteditable="true" id="foot"></div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var WORDS=["أسد","فيل","زرافة","حصان","دجاجة","غزال","تفاح","برتقال","موز","عنب","رمان","تين","مدرسة","مكتبة","حديقة","سفينة","طائرة","قمر","شمس","نجمة","جبل","نهر","صحراء","بحر","كتاب","قلم","مطر","وردة"];
+var RID=[["ما الشيء الذي كلما أخذت منه كبر؟","الحفرة"],["له أسنان ولا يعض، فما هو؟","المشط"],["يكتب ولا يقرأ، فما هو؟","القلم"],["له رقبة وليس له رأس، فما هو؟","الزجاجة"],["يسمع بلا أذن ويتكلم بلا لسان، فما هو؟","الصدى"],["كلما زاد نقص، فما هو؟","العمر"],["لا تستطيع أن تمسكها بيدك اليسرى، فما هي؟","يدك اليسرى"],["له مفاتيح ولا يفتح أقفالًا، فما هو؟","البيانو أو لوحة المفاتيح"],["كلما جفّف ازداد بللًا، فما هو؟","المنشفة"],["بيت بلا أبواب ولا نوافذ، فما هو؟","البيضة"],["يمشي بلا أرجل ويبكي بلا عيون، فما هو؟","السحاب"],["شيء موجود في الليل مرتين وفي النهار مرة واحدة؟","حرف اللام"]];
+var WIS=["العلم في الصغر كالنقش على الحجر.","من جدّ وجد ومن زرع حصد.","الوقت كالسيف إن لم تقطعه قطعك.","خير الكلام ما قلّ ودلّ.","الصبر مفتاح الفرج.","في التأنّي السلامة وفي العجلة الندامة.","الكلمة الطيبة صدقة.","ما ضاع حق وراءه مطالب.","رحلة الألف ميل تبدأ بخطوة."];
+var JOK=["سأل المعلم: ما أكثر شيء تراه في كل مكان؟ قال التلميذ: الواجبات!","قال رجل لصديقه: ساعتي تتأخر خمس دقائق. قال: وأنا أتأخر دائمًا، فنحن متفقان.","سأل الأب ابنه: لماذا نمت في الصف؟ قال: لأنني أحترم هدوء المعلم.","قال الطالب للمعلم: لا أستحق صفرًا. قال: أعلم، لكنه أقل رقم متاح.","سأل أحدهم: متى يصبح الحليب نقيًّا؟ قال: حين يتخلى عن الشاي."];
+var BRAIN=["اكتب ثلاث كلمات تبدأ بحرف الميم وتنتهي بحرف الراء.","كم مثلثًا تستطيع رسمه باستعمال أربع نقاط؟ ارسمها في الفراغ.","اذكر خمسة أشياء في بيتك لونها أخضر.","اكتب جملة مفيدة كل كلماتها تبدأ بالحرف نفسه.","ارسم شكلًا من غير أن ترفع القلم، ثم سمّه."];
+var LETTERS="ابتثجحخدذرزسشصضطظعغفقكلمنهوي",KEY="tasliya-diff:";
+
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function ri(r,a,b){return a+Math.floor(r()*(b-a+1))}
+function pick(a,r){return a[Math.floor(r()*a.length)]}
+function seed(ds){var p=ds.split('-').map(Number);return p[0]*10000+p[1]*100+p[2]}
+function toDate(ds){var p=ds.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
+function ymd(t){return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function prev(ds){var t=toDate(ds);t.setDate(t.getDate()-1);return ymd(t)}
+var F1=new Intl.DateTimeFormat('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+function load(ds){try{var v=localStorage.getItem(KEY+ds);return v?JSON.parse(v):null}catch(e){return null}}
+function store(ds,v){try{if(v)localStorage.setItem(KEY+ds,JSON.stringify(v));else localStorage.removeItem(KEY+ds);return true}
+  catch(e){alert('تعذّر الحفظ: مساحة التخزين ممتلئة. احذف صور أعداد قديمة ثم أعد المحاولة.');return false}}
+
+/* محتوى العدد (يتولد من التاريخ) */
+function data(ds){
+  var r=rng(seed(ds)),o={},i;
+  o.wis=pick(WIS,r);o.jok=pick(JOK,r);o.brain=pick(BRAIN,r);
+  o.sc=shuffle(WORDS,r).slice(0,4);
+  o.scm=o.sc.map(function(w){var L=w.split(''),m,k=0;do{m=shuffle(L,r);k++}while(m.join('')===w&&k<9);return m});
+  o.rid=shuffle(RID,r).slice(0,3);
+  o.seq=shuffle([0,1,2,3],r).slice(0,3).map(function(t){var a=[],s=ri(r,1,9),d=ri(r,2,7);
+    if(t==0)for(i=0;i<6;i++)a.push(s+d*i);
+    else if(t==1){var g=ri(r,2,3);for(i=0;i<6;i++)a.push(Math.min(s,4)*Math.pow(g,i))}
+    else if(t==2){var o2=ri(r,1,4);for(i=0;i<6;i++)a.push((i+o2)*(i+o2))}
+    else{var x=s;for(i=0;i<6;i++){a.push(x);x+=i+1}}
+    return{a:a,k:ri(r,2,4)}});
+  o.x=ri(r,3,12);o.m=ri(r,2,9);o.b=ri(r,3,20);
+  var N=9,G=[],gw=[];for(i=0;i<N*N;i++)G.push('');
+  shuffle(WORDS.filter(function(w){return w.length<=7}),r).slice(0,12).forEach(function(w){
+    if(gw.length>=5)return;
+    for(var t=0;t<150;t++){var v=r()<.5,L=w.length;
+      var row=v?ri(r,0,N-L):ri(r,0,N-1),col=v?ri(r,0,N-1):ri(r,0,N-L),ok=true,q;
+      for(q=0;q<L;q++){var idx=v?(row+q)*N+col:row*N+col+q;if(G[idx]&&G[idx]!==w[q]){ok=false;break}}
+      if(ok){for(q=0;q<L;q++)G[v?(row+q)*N+col:row*N+col+q]=w[q];gw.push(w);return}}});
+  var fill=gw.join('')+LETTERS;
+  o.G=G.map(function(c){return c||fill[Math.floor(r()*fill.length)]});o.gw=gw;
+  return o;
+}
+function answers(o){return['الحروف المبعثرة: '+o.sc.join('، '),'الألغاز: '+o.rid.map(function(x){return x[1]}).join('، '),
+  'المتتاليات: '+o.seq.map(function(s){return s.a[s.k]}).join(' ، '),'المسألة: '+o.x,'الكلمات المخفية: '+o.gw.join('، ')]}
+
+/* صورتان تلقائيتان عند عدم إدخال صور */
+function genDiff(ds){
+  var r=rng(seed(ds)+777),COL=["#e0a526","#0f5f66","#c0392b","#7fb069","#8e6bbf","#f4a6b7"],it=[],i,mk='';
+  for(i=0;i<9;i++)it.push({t:ri(r,0,6),x:34+(i%3)*66+ri(r,-7,7),y:26+Math.floor(i/3)*38+ri(r,-4,4),s:1,c:COL[ri(r,0,5)]});
+  var B=it.map(function(o){return Object.assign({},o)}),kinds=shuffle([0,1,2,3,0],r);
+  shuffle([0,1,2,3,4,5,6,7,8],r).slice(0,5).forEach(function(ix,k){
+    var o=B[ix],kd=kinds[k];mk+='<circle class="mark" cx="'+o.x+'" cy="'+o.y+'" r="19"/>';
+    if(kd==0)o.gone=1;else if(kd==1)o.s=1.4;else if(kd==2){o.x+=10;o.y+=6}else o.c=COL[(COL.indexOf(o.c)+2)%6]});
+  return{a:it.map(ico).join(''),b:B.map(ico).join(''),mk:mk};
+}
+function svg(c){return'<svg viewBox="0 0 200 118">'+c+'</svg>'}
+function mkHtml(src,m){return'<div class="mk"><img src="'+src+'" alt="">'+(m||[]).map(function(p,i){return'<i data-i="'+i+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>'}).join('')+'</div>'}
+
+function render(ds){
+  var o=data(ds),date=toDate(ds);
+  $('gd').textContent=F1.format(date);
+  try{$('hd').textContent=new Intl.DateTimeFormat('ar-u-ca-islamic-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(date)}catch(e){$('hd').textContent=''}
+  var n=Math.round((date-new Date(2026,11,11))/864e5)+1;$('no').textContent='العدد رقم '+(n>0?n:'—');
+  $('wis').textContent=o.wis;$('jok').textContent=o.jok;$('brain').textContent=o.brain;
+  $('scr').innerHTML=o.scm.map(function(m,i){return'<div class="scr">'+(i+1)+'. '+m.map(function(c){return'<i>'+c+'</i>'}).join('')+'<span class="blank"></span></div>'}).join('');
+  $('rid').innerHTML=o.rid.map(function(x,i){return'<div class="q">'+(i+1)+'. '+x[0]+' <span class="line"></span></div>'}).join('');
+  $('seq').innerHTML=o.seq.map(function(s){return'<div class="seq">'+s.a.map(function(y,j){return j==s.k?'<span>&nbsp;</span>':y}).join(' ، ')+'</div>'}).join('');
+  $('mq').textContent='فكّرت في عدد، ضربته في '+o.m+' ثم أضفت '+o.b+' فأصبح الناتج '+(o.x*o.m+o.b)+'. ما العدد؟';
+  $('grid').innerHTML=o.G.map(function(c){return'<div>'+c+'</div>'}).join('');
+  $('wl').innerHTML=o.gw.map(function(w){return'<span>'+w+'</span>'}).join('');
+  $('ans').innerHTML='<b>حلول هذا العدد:</b> '+answers(o).join(' &nbsp;|&nbsp; ');
+
+  var u=load(ds),cnt;
+  if(u&&u.a&&u.b){$('p1').innerHTML=mkHtml(u.a);$('p2').innerHTML=mkHtml(u.b);cnt=u.m.length}
+  else{var g=genDiff(ds);$('p1').innerHTML=svg(g.a);$('p2').innerHTML=svg(g.b);cnt=5}
+  $('dh').textContent='اعثر على الاختلافات بين الصورتين (عددها '+cnt+') — الحل في عدد الغد';
+
+  var y=prev(ds),uy=load(y);
+  $('ydate').textContent='('+F1.format(toDate(y))+')';
+  $('yans').innerHTML=answers(data(y)).map(function(s){return'<div>• '+s+'</div>'}).join('');
+  if(uy&&uy.b)$('ydiff').innerHTML=mkHtml(uy.b,uy.m);
+  else{var gy=genDiff(y);$('ydiff').innerHTML=svg(gy.b+gy.mk)}
+}
+function ico(o){
+  if(o.gone)return'';
+  var x=o.x,y=o.y,s=o.s,c=o.c,k=' stroke="#1d2b2e" stroke-width="1.4"',p,i,a;
+  function ci(cx,cy,rr,f){return'<circle cx="'+cx+'" cy="'+cy+'" r="'+rr+'" fill="'+f+'"'+k+'/>'}
+  switch(o.t){
+    case 0:return ci(x,y,9*s,c)+ci(x,y,4*s,'#fff');
+    case 1:return'<rect x="'+(x-2*s)+'" y="'+y+'" width="'+4*s+'" height="'+10*s+'" fill="#8a6a3b"'+k+'/>'+ci(x,y-4*s,10*s,c);
+    case 2:return'<rect x="'+(x-9*s)+'" y="'+(y-6*s)+'" width="'+18*s+'" height="'+14*s+'" fill="'+c+'"'+k+'/><polygon points="'+(x-11*s)+','+(y-6*s)+' '+x+','+(y-16*s)+' '+(x+11*s)+','+(y-6*s)+'" fill="#fff"'+k+'/><rect x="'+(x-2*s)+'" y="'+(y+1*s)+'" width="'+4*s+'" height="'+7*s+'" fill="#fff"'+k+'/>';
+    case 3:return ci(x-7*s,y+2*s,6*s,c)+ci(x+8*s,y+2*s,6*s,c)+ci(x,y-2*s,8*s,c);
+    case 4:p='';for(i=0;i<5;i++){a=i*1.2566;p+=ci(x+6*s*Math.cos(a),y+6*s*Math.sin(a),4*s,c)}return p+ci(x,y,3*s,'#e0a526');
+    case 5:p=[];for(i=0;i<10;i++){a=-1.5708+i*0.5236;var q=i%2?4.5*s:10*s;p.push((x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1))}return'<polygon points="'+p.join(' ')+'" fill="'+c+'"'+k+'/>';
+    default:return'<ellipse cx="'+x+'" cy="'+y+'" rx="'+9*s+'" ry="'+5*s+'" fill="'+c+'"'+k+'/><polygon points="'+(x+8*s)+','+y+' '+(x+15*s)+','+(y-5*s)+' '+(x+15*s)+','+(y+5*s)+'" fill="'+c+'"'+k+'/><circle cx="'+(x-4*s)+'" cy="'+(y-1*s)+'" r="'+1.2*s+'" fill="#1d2b2e"/>';
+  }
+}
+
+/* محرر الاختلافات */
+var d=$('d'),cur=null;
+function openEd(){cur=load(d.value)||{a:'',b:'',m:[]};$('edd').textContent=F1.format(toDate(d.value));$('f1').value='';$('f2').value='';$('ed').hidden=false;drawEd()}
+function drawEd(){
+  $('cnt').textContent=cur.m.length;
+  $('eda').innerHTML=cur.a?mkHtml(cur.a):'';
+  $('edimg').innerHTML=cur.b?mkHtml(cur.b,cur.m):'<p style="color:#888">اختر الصورة الثانية ثم انقر على أماكن الاختلاف.</p>';
+}
+function readImg(file,cb){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){
+  var s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+  var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.src=fr.result};fr.readAsDataURL(file)}
+$('f1').onchange=function(){if(this.files[0])readImg(this.files[0],function(u){cur.a=u;drawEd()})};
+$('f2').onchange=function(){if(this.files[0])readImg(this.files[0],function(u){cur.b=u;drawEd()})};
+$('edimg').onclick=function(e){
+  var box=this.querySelector('.mk');if(!box)return;
+  if(e.target.tagName=='I')cur.m.splice(+e.target.dataset.i,1);
+  else{var b=box.getBoundingClientRect();cur.m.push([+((e.clientX-b.left)/b.width*100).toFixed(1),+((e.clientY-b.top)/b.height*100).toFixed(1)])}
+  drawEd()};
+$('sv').onclick=function(){if(!cur.a||!cur.b){alert('اختر الصورتين أولًا.');return}if(!cur.m.length){alert('حدّد مكان اختلاف واحد على الأقل.');return}
+  if(store(d.value,cur)){$('ed').hidden=true;render(d.value)}};
+$('del').onclick=function(){if(confirm('حذف صور هذا العدد؟')){store(d.value,null);cur={a:'',b:'',m:[]};drawEd();render(d.value)}};
+$('cl').onclick=function(){$('ed').hidden=true};
+$('oe').onclick=openEd;
+
+d.value=ymd(new Date());
+d.onchange=function(){if(d.value){render(d.value);if(!$('ed').hidden)openEd()}};
+$('t').oninput=function(){$('title').textContent=this.value;document.title=this.value};
+$('a').onchange=function(){$('ans').classList.toggle('off',!this.checked)};
+$('p').onclick=function(){window.print()};
+render(d.value);
+})();
+</script>
+</body>
+</html>
